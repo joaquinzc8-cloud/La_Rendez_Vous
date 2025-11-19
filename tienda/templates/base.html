@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Pastelería{% endblock %}</title>
+    {% load static %}
+    <style>
+        /* Estilos básicos */
+        body { margin: 0; font-family: Arial, sans-serif; background-color: #f4f4f4; color:#222; }
+        /* Mensajes */
+        .msg { padding: 12px 16px; border-radius: 8px; margin: 16px auto; max-width: 1100px; font-size: 0.95rem; }
+        .msg-success { background:#e8f7ee; border:1px solid #b9e5c9; color:#1b5e20; }
+        .msg-info    { background:#eef5ff; border:1px solid #cfe0ff; color:#0b3c91; }
+        .msg-warning { background:#fff8e1; border:1px solid #ffe082; color:#8a6d3b; }
+        .msg-error   { background:#ffebee; border:1px solid #ffcdd2; color:#b71c1c; }
+    </style>
+</head>
+<body style="margin: 0; font-family: Arial, sans-serif; background-color: #f4f4f4;">
+
+    <!-- Barra superior con logo centrado -->
+    <header style="background-color: #fff; padding: 15px 40px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+
+        <!-- Izquierda (vacía o se puede agregar algo luego) -->
+        <div style="flex: 1;"></div>
+
+        <!-- Centro: logo -->
+        <div style="flex: 1; display: flex; justify-content: center;">
+            <a href="{% url 'pagina_principal' %}">
+                <img src="{% static 'images/logo_rendez.png' %}" alt="La Rendez Vous" style="height: 60px;">
+            </a>
+        </div>
+
+        <!-- Derecha: botones -->
+        <div style="flex: 1; display: flex; justify-content: flex-end; gap: 20px;">
+            {% if user.is_authenticated %}
+                {% if not user.is_staff %}
+                    <a href="{% url 'ver_carrito' %}" style="text-decoration: none; font-weight: bold; color: #c59d5f;">Ver carrito</a>
+                    <a href="{% url 'historial' %}" style="text-decoration: none; font-weight: bold; color: #c59d5f;">Historial</a>
+                {% endif %}
+                {% if user.is_staff %}
+                    <a href="{% url 'menu_admin' %}" style="text-decoration: none; font-weight: bold; color: #c59d5f;">Menú Admin</a>
+                    <a href="{% url 'catalogo' %}" style="text-decoration: none; font-weight: bold; color: #c59d5f;">Ir al Catálogo</a>
+                {% endif %}
+                <a href="{% url 'logout' %}" style="text-decoration: none; font-weight: bold;">Cerrar sesión</a>
+            {% else %}
+                <a href="{% url 'login' %}" style="text-decoration: none; font-weight: bold; color: #007bff;">Iniciar sesión</a>
+                <a href="{% url 'registro' %}" style="text-decoration: none; font-weight: bold; color: #007bff;">Registrarse</a>
+            {% endif %}
+        </div>
+    </header>
+
+    <!-- Bloque de mensajes globales (aparece en todas las páginas) -->
+    {% if messages %}
+    <div style="padding: 0 16px;">
+        {% for message in messages %}
+            {% if message.tags == 'success' %}
+                <div class="msg msg-success">{{ message }}</div>
+            {% elif message.tags == 'info' %}
+                <div class="msg msg-info">{{ message }}</div>
+            {% elif message.tags == 'warning' %}
+                <div class="msg msg-warning">{{ message }}</div>
+            {% elif message.tags == 'error' %}
+                <div class="msg msg-error">{{ message }}</div>
+            {% else %}
+                <div class="msg">{{ message }}</div>
+            {% endif %}
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- Contenido de cada página -->
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+
+</body>
+</html>

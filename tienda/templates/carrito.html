@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Carrito{% endblock %}
+
+{% block content %}
+<div style="padding: 40px; max-width: 900px; margin: auto;">
+  <h2 style="text-align: center; color: #c59d5f; font-size: 2.5em; margin-bottom: 30px;">Tu Carrito</h2>
+
+  {% if productos %}
+    <table style="width: 100%; border-collapse: collapse; margin-bottom: 30px; background:#fff; border-radius:12px; overflow:hidden;">
+      <thead>
+        <tr style="background-color: #f5f5f5;">
+          <th style="text-align: left; padding: 12px;">Producto</th>
+          <th style="text-align: center; padding: 12px;">Tamaño</th>
+          <th style="text-align: center; padding: 12px;">Cantidad</th>
+          <th style="text-align: right; padding: 12px;">Precio unit.</th>
+          <th style="text-align: right; padding: 12px;">Subtotal</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in productos %}
+        <tr style="border-bottom: 1px solid #ddd;">
+          <td style="padding: 12px;">{{ item.producto.nombre }}</td>
+          <td style="padding: 12px; text-align: center;">{{ item.tamano }} personas</td>
+          <td style="padding: 12px; text-align: center;">{{ item.cantidad }}</td>
+          <td style="padding: 12px; text-align: right;">${{ item.precio_unitario|floatformat:0 }}</td>
+          <td style="padding: 12px; text-align: right;">${{ item.subtotal|floatformat:0 }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+      <tfoot>
+        <tr>
+          <td colspan="4" style="padding: 12px; text-align: right; font-weight: bold;">Total</td>
+          <td style="padding: 12px; text-align: right; font-weight: bold;">${{ total|floatformat:0 }}</td>
+        </tr>
+      </tfoot>
+    </table>
+
+    <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;">
+      {% if not user.is_staff %}
+        <form method="post" action="{% url 'confirmar_compra' %}">
+          {% csrf_token %}
+          <button type="submit"
+                  style="background-color: #28a745; color: white; padding: 12px 20px; border: none; border-radius: 8px; font-weight: bold; cursor: pointer;">
+            Confirmar compra
+          </button>
+        </form>
+
+        <form method="post" action="{% url 'vaciar_carrito' %}">
+          {% csrf_token %}
+          <button type="submit"
+                  style="background-color: #dc3545; color: white; padding: 12px 20px; border: none; border-radius: 8px; font-weight: bold; cursor: pointer;">
+            Vaciar carrito
+          </button>
+        </form>
+      {% else %}
+        <p style="font-style: italic; color: gray; margin-top: 10px;">(Los administradores no pueden realizar compras)</p>
+      {% endif %}
+
+      <a href="{% url 'catalogo' %}" style="align-self: center; text-decoration: none; color: #007bff; font-weight: bold;">
+        Volver al catálogo
+      </a>
+    </div>
+
+  {% else %}
+    <p style="text-align: center;">Tu carrito está vacío.</p>
+    <div style="text-align: center; margin-top: 20px;">
+      <a href="{% url 'catalogo' %}" style="color: #007bff; font-weight: bold;">Volver al catálogo</a>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}
+
+

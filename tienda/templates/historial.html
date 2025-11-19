@@ -1,0 +1,110 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Historial de Pedidos{% endblock %}
+
+{% block content %}
+<div style="padding: 40px; max-width: 1000px; margin: auto;">
+  <h2 style="text-align: center; color: #c59d5f; font-size: 2.5em; margin-bottom: 30px;">Historial de Pedidos</h2>
+
+  <!-- Actualizar estados -->
+  <div style="text-align: center; margin-bottom: 30px;">
+    <a href="{% url 'actualizar_estado_pedidos' %}" style="color: #28a745; font-weight: bold;">
+      Actualizar estado de pedidos
+    </a>
+  </div>
+
+  {% if pedidos_con_total %}
+    {% for pedido, total in pedidos_con_total %}
+    <div style="background-color: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); margin-bottom: 25px;">
+      <h3 style="margin-bottom: 10px; color: #333;">
+        Pedido #{{ pedido.id }} - {{ pedido.fecha|date:"d/m/Y H:i" }}
+      </h3>
+
+      <!-- Estado -->
+      <div style="margin: 8px 0 12px 0;">
+        {% if pedido.estado == "espera" %}
+          <span style="background-color: #f1c40f; color: black; padding: 4px 10px; border-radius: 6px; font-weight: 600;">
+            {{ pedido.get_estado_display }}
+          </span>
+        {% elif pedido.estado == "pendiente" %}
+          <span style="background-color: #e67e22; color: black; padding: 4px 10px; border-radius: 6px; font-weight: 600;">
+            {{ pedido.get_estado_display }}
+          </span>
+        {% elif pedido.estado == "preparacion" %}
+          <span style="background-color: #c59d5f; color: black; padding: 4px 10px; border-radius: 6px; font-weight: 600;">
+            {{ pedido.get_estado_display }}
+          </span>
+        {% elif pedido.estado == "camino" %}
+          <span style="background-color: #3498db; color: black; padding: 4px 10px; border-radius: 6px; font-weight: 600;">
+            {{ pedido.get_estado_display }}
+          </span>
+        {% elif pedido.estado == "entregado" %}
+          <span style="background-color: #2ecc71; color: black; padding: 4px 10px; border-radius: 6px; font-weight: 600;">
+            {{ pedido.get_estado_display }}
+          </span>
+        {% elif pedido.estado == "cancelado" %}
+          <span style="background-color: #e74c3c; color: black; padding: 4px 10px; border-radius: 6px; font-weight: 600;">
+            {{ pedido.get_estado_display }}
+          </span>
+        {% else %}
+          <span style="background-color: #7f8c8d; color: white; padding: 4px 10px; border-radius: 6px; font-weight: 600;">
+            {{ pedido.get_estado_display }}
+          </span>
+        {% endif %}
+      </div>
+
+      <!-- Items -->
+      <ul style="margin-left: 20px; margin-top: 10px;">
+        {% for item in pedido.items.all %}
+          <li>
+            {{ item.producto.nombre }} — {{ item.tamano }} personas
+            <strong>(x{{ item.cantidad }})</strong>
+          </li>
+        {% endfor %}
+      </ul>
+
+      <!-- Fechas -->
+      <div style="margin-top: 12px; font-size: 0.95em; color: #444;">
+        <ul style="margin: 0; padding-left: 18px;">
+          {% if pedido.fecha_confirmacion %}<li>Confirmado: {{ pedido.fecha_confirmacion|date:"d/m/Y H:i" }}</li>{% endif %}
+          {% if pedido.fecha_pendiente %}<li>Pendiente: {{ pedido.fecha_pendiente|date:"d/m/Y H:i" }}</li>{% endif %}
+          {% if pedido.fecha_preparacion %}<li>En preparación: {{ pedido.fecha_preparacion|date:"d/m/Y H:i" }}</li>{% endif %}
+          {% if pedido.fecha_camino %}<li>En camino: {{ pedido.fecha_camino|date:"d/m/Y H:i" }}</li>{% endif %}
+          {% if pedido.fecha_entregado %}<li>Entregado: {{ pedido.fecha_entregado|date:"d/m/Y H:i" }}</li>{% endif %}
+          {% if pedido.fecha_cancelado %}<li>Cancelado: {{ pedido.fecha_cancelado|date:"d/m/Y H:i" }}</li>{% endif %}
+        </ul>
+        {% if pedido.motivo_cancelacion %}
+          <p style="margin-top:6px; color:#e74c3c;">
+            <strong>Motivo de cancelación:</strong> {{ pedido.motivo_cancelacion }}
+          </p>
+        {% endif %}
+      </div>
+
+      <p style="margin-top: 12px; font-weight: bold;">Total: ${{ total|floatformat:0 }}</p>
+
+      {% if pedido.estado == "espera" %}
+      <div style="margin-top: 10px;">
+        <a href="{% url 'cancelar_pedido' pedido.id %}"
+           onclick="return confirm('¿Seguro que deseas cancelar el pedido #{{ pedido.id }}?');"
+           style="color: red; font-weight: bold;">
+          Cancelar pedido
+        </a>
+      </div>
+      {% endif %}
+    </div>
+    {% endfor %}
+  {% else %}
+    <p style="text-align: center;">No tienes pedidos registrados aún.</p>
+  {% endif %}
+
+  <div style="text-align: center; margin-top: 30px;">
+    <a href="{% url 'catalogo' %}" style="color: #007bff; font-weight: bold;">Volver al catálogo</a>
+  </div>
+</div>
+{% endblock %}
+
+
+
+
+

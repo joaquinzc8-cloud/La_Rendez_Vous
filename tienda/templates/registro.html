@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Registro de Usuario{% endblock %}
+
+{% block content %}
+<div style="display: flex; justify-content: center; align-items: center; min-height: 90vh; padding: 20px;">
+  <div style="width: 100%; max-width: 520px; background-color: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.15);">
+
+    <div style="text-align: center; margin-bottom: 20px;">
+      <a href="{% url 'pagina_principal' %}" style="text-decoration: none; font-weight: bold; color: #c59d5f;">
+        ← Volver a la página principal
+      </a>
+    </div>
+
+    <h2 style="text-align: center; margin-bottom: 25px; color: #c59d5f;">Registro de Usuario</h2>
+
+    {% if form.non_field_errors %}
+      <div style="background:#e74c3c; color:white; padding:10px 14px; border-radius:8px; margin-bottom:14px;">
+        {{ form.non_field_errors|striptags }}
+      </div>
+    {% endif %}
+
+    <form method="post" style="display: flex; flex-direction: column; gap: 18px;">
+      {% csrf_token %}
+
+      <div style="display:flex; flex-direction:column;">
+        <label for="{{ form.username.id_for_label }}"><strong>Nombre de usuario</strong></label>
+        {{ form.username }}
+        {% if form.username.errors %}
+          <div style="color:#e74c3c; font-size:0.9em; margin-top:4px;">{{ form.username.errors|striptags }}</div>
+        {% endif %}
+      </div>
+
+      <div style="display:flex; flex-direction:column;">
+        <label for="{{ form.email.id_for_label }}"><strong>Correo electrónico</strong></label>
+        {{ form.email }}
+        {% if form.email.errors %}
+          <div style="color:#e74c3c; font-size:0.9em; margin-top:4px;">{{ form.email.errors|striptags }}</div>
+        {% endif %}
+      </div>
+
+      <div style="display:flex; flex-direction:column;">
+        <label for="{{ form.password1.id_for_label }}"><strong>Contraseña</strong></label>
+        {{ form.password1 }}
+        {% if form.password1.errors %}
+          <div style="color:#e74c3c; font-size:0.9em; margin-top:4px;">{{ form.password1.errors|striptags }}</div>
+        {% endif %}
+      </div>
+
+      <div style="display:flex; flex-direction:column;">
+        <label for="{{ form.password2.id_for_label }}"><strong>Confirmar contraseña</strong></label>
+        {{ form.password2 }}
+        {% if form.password2.errors %}
+          <div style="color:#e74c3c; font-size:0.9em; margin-top:4px;">{{ form.password2.errors|striptags }}</div>
+        {% endif %}
+      </div>
+
+      <button type="submit"
+              style="background-color: #c59d5f; color: white; padding: 12px; border: none; border-radius: 8px; font-weight: bold; cursor: pointer;">
+        Registrarse
+      </button>
+    </form>
+
+    <p style="text-align: center; margin-top: 20px;">
+      ¿Ya tienes una cuenta?
+      <a href="{% url 'login' %}" style="color: #007bff; font-weight: bold;">Inicia sesión aquí</a>
+    </p>
+  </div>
+</div>
+{% endblock %}
+

@@ -1,0 +1,102 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Catálogo (Admin){% endblock %}
+
+{% block content %}
+<div style="padding: 40px; max-width: 1100px; margin: auto; color: white;">
+  <h2 style="text-align: center; color: #c59d5f; margin-bottom: 20px;">Administrar Productos</h2>
+
+  <div style="margin-bottom:16px; display:flex; justify-content:flex-end; gap:10px; align-items:center;">
+    <a href="{% url 'crear_producto' %}"
+       style="background:#c59d5f; color:black; text-decoration:none; padding:8px 14px; border-radius:8px; font-weight:600;">
+      + Agregar producto
+    </a>
+  </div>
+
+  <table style="width: 100%; border-collapse: collapse; background:#1e1e1e; border-radius: 12px; overflow: hidden;">
+    <thead>
+      <tr style="background-color: #2a2a2a; color:#ddd;">
+        <th style="padding: 12px; text-align:left;">Imagen</th>
+        <th style="padding: 12px; text-align:left;">Nombre</th>
+        <th style="padding: 12px; text-align:left;">Precios</th>
+        <th style="padding: 12px; text-align:left;">Detalles</th>
+        <th style="padding: 12px; text-align:left;">Stock</th>
+        <th style="padding: 12px; text-align:left;">Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for producto in productos %}
+      <tr style="border-top: 1px solid #333;">
+        <td style="padding: 12px; vertical-align: top;">
+          {% if producto.imagen %}
+            <img src="{{ producto.imagen.url }}" alt="{{ producto.nombre }}"
+                 style="width: 110px; height: 80px; object-fit: cover; border-radius: 8px;">
+          {% else %}
+            <span style="color:#888;">Sin imagen</span>
+          {% endif %}
+        </td>
+
+        <td style="padding: 12px; vertical-align: top;">
+          <strong>{{ producto.nombre }}</strong>
+        </td>
+
+        <td style="padding: 12px; vertical-align: top; color:#ddd;">
+          <ul style="margin:0; padding-left:16px;">
+            <li>6: ${{ producto.precio_6|floatformat:0 }}</li>
+            <li>12: ${{ producto.precio_12|floatformat:0 }}</li>
+            <li>18: ${{ producto.precio_18|floatformat:0 }}</li>
+            <li>24: ${{ producto.precio_24|floatformat:0 }}</li>
+            <li>30: ${{ producto.precio_30|floatformat:0 }}</li>
+          </ul>
+        </td>
+
+        <td style="padding: 12px; vertical-align: top; color:#ddd;">
+          <details style="background:#252525; padding:10px 12px; border-radius:8px;">
+            <summary style="cursor:pointer; font-weight:600; color:#c59d5f;">Ver descripción / ingredientes / preparación</summary>
+            <div style="margin-top:8px; font-size:0.95em;">
+              {% if producto.descripcion %}
+                <p style="margin:0 0 8px 0;"><strong>Descripción:</strong><br>{{ producto.descripcion|linebreaksbr }}</p>
+              {% endif %}
+              {% if producto.ingredientes %}
+                <p style="margin:0 0 8px 0;"><strong>Ingredientes:</strong><br>{{ producto.ingredientes|linebreaksbr }}</p>
+              {% endif %}
+              {% if producto.preparacion %}
+                <p style="margin:0;"><strong>Preparación:</strong><br>{{ producto.preparacion|linebreaksbr }}</p>
+              {% endif %}
+              {% if not producto.descripcion and not producto.ingredientes and not producto.preparacion %}
+                <p style="margin:0; color:#888;">Sin detalles cargados.</p>
+              {% endif %}
+            </div>
+          </details>
+        </td>
+
+        <td style="padding: 12px; vertical-align: top;">
+          {{ producto.stock }}
+        </td>
+
+        <td style="padding: 12px; vertical-align: top; white-space:nowrap;">
+          <a href="{% url 'editar_producto' producto.id %}" style="margin-right: 10px; color: #c59d5f; text-decoration:none; font-weight:600;">
+            Editar
+          </a>
+
+          <!-- Eliminación por POST con confirmación -->
+          <form method="post" action="{% url 'eliminar_producto' producto.id %}" style="display:inline;">
+            {% csrf_token %}
+            <button type="submit"
+                    onclick="return confirm('¿Estás seguro de eliminar {{ producto.nombre }}?');"
+                    style="background:none; border:none; color:#e74c3c; cursor:pointer; font-weight:600; text-decoration:underline;">
+              Eliminar
+            </button>
+          </form>
+        </td>
+      </tr>
+      {% empty %}
+      <tr>
+        <td colspan="6" style="padding: 16px; color:#bbb; text-align:center;">No hay productos cargados.</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

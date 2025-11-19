@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Iniciar Sesión{% endblock %}
+
+{% block content %}
+<div style="display: flex; justify-content: center; align-items: center; min-height: 90vh; padding: 20px;">
+  <div style="width: 100%; max-width: 420px; background-color: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.15);">
+
+    <div style="text-align: center; margin-bottom: 20px;">
+      <a href="{% url 'pagina_principal' %}" style="text-decoration: none; font-weight: bold; color: #c59d5f;">
+        ← Volver a la página principal
+      </a>
+    </div>
+
+    <h2 style="text-align: center; margin-bottom: 20px; color: #c59d5f;">Iniciar Sesión</h2>
+
+    {% if form.non_field_errors %}
+      <div style="background:#e74c3c; color:white; padding:10px 14px; border-radius:8px; margin-bottom:14px;">
+        {{ form.non_field_errors|striptags }}
+      </div>
+    {% endif %}
+
+    <form method="post" style="display: flex; flex-direction: column; gap: 15px;">
+      {% csrf_token %}
+
+      <div style="display:flex; flex-direction:column;">
+        <label for="{{ form.username.id_for_label }}"><strong>Correo o nombre de usuario</strong></label>
+        {{ form.username }}
+        {% if form.username.errors %}
+          <div style="color:#e74c3c; font-size:0.9em; margin-top:4px;">{{ form.username.errors|striptags }}</div>
+        {% endif %}
+      </div>
+
+      <div style="display:flex; flex-direction:column;">
+        <label for="{{ form.password.id_for_label }}"><strong>Contraseña</strong></label>
+        {{ form.password }}
+        {% if form.password.errors %}
+          <div style="color:#e74c3c; font-size:0.9em; margin-top:4px;">{{ form.password.errors|striptags }}</div>
+        {% endif %}
+      </div>
+
+      <button type="submit"
+              style="background-color: #c59d5f; color: white; padding: 12px; border: none; border-radius: 8px; font-weight: bold; cursor: pointer;">
+        Iniciar Sesión
+      </button>
+    </form>
+
+    <p style="text-align: center; margin-top: 20px;">
+      ¿No tienes cuenta?
+      <a href="{% url 'registro' %}" style="color: #007bff; font-weight: bold;">Regístrate aquí</a>
+    </p>
+  </div>
+</div>
+{% endblock %}

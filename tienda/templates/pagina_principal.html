@@ -1,0 +1,127 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Inicio | La Rendez Vous{% endblock %}
+
+{% block content %}
+<div style="background-color: #f9f7f3; padding: 20px 20px 40px 20px;">
+
+    <!-- Banner principal con carrusel -->
+    <section style="text-align: center; margin-bottom: 40px;">
+        <h1 style="font-size: 2.8em; color: #333; margin-top: 10px;">Bienvenido a <span style="color: #c59d5f;">La Rendez Vous</span></h1>
+        <p style="font-size: 1.2em; color: #555; max-width: 700px; margin: 10px auto 30px;">
+            Disfruta de una experiencia única con nuestras tortas artesanales, hechas con amor y tradición.
+        </p>
+
+        <div id="carousel" style="position: relative; width: 100%; max-width: 800px; height: 360px; margin: 0 auto; overflow: hidden; border-radius: 16px; box-shadow: 0 6px 16px rgba(0,0,0,0.1);">
+            <img src="{% static 'images/fondo.png' %}" class="slide" style="width: 100%; height: 100%; object-fit: cover; position: absolute; top: 0; left: 0;">
+            <img src="{% static 'images/fondo2.png' %}" class="slide" style="width: 100%; height: 100%; object-fit: cover; position: absolute; top: 0; left: 0; display: none;">
+            <img src="{% static 'images/fondo3.png' %}" class="slide" style="width: 100%; height: 100%; object-fit: cover; position: absolute; top: 0; left: 0; display: none;">
+        </div>
+    </section>
+
+    <!-- Productos destacados personalizados -->
+<section style="text-align: center; margin-bottom: 50px;">
+    <h2 style="font-size: 2em; color: #1a1a1a; margin-bottom: 30px;">Nuestros favoritos</h2>
+
+    <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 30px;">
+        <!-- Torta frambuesa -->
+        <div style="background-color: white; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.08); width: 300px; padding: 20px;">
+            <div style="width: 100%; height: auto; overflow: hidden;">
+                <img src="{% static 'images/torta4.png' %}" alt="Torta milhoja frambuesa"
+                     style="width: 100%; height: auto; border-radius: 10px;">
+            </div>
+            <h3 style="margin-top: 15px; color: #333;">Torta milhoja de frambuesa</h3>
+            <p style="color: #777; font-size: 0.95em;">Torta elaborada con delgadas capas de milhojas, rellena con crema chantilly, frambuesas, manjar o crema de vainilla.</p>
+        </div>
+
+        <!-- Torta vainilla crema -->
+        <div style="background-color: white; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.08); width: 300px; padding: 20px;">
+            <div style="width: 100%; height: auto; overflow: hidden;">
+                <img src="{% static 'images/torta5.jpg' %}" alt="Torta milhoja vainilla crema"
+                     style="width: 100%; height: auto; border-radius: 10px;">
+            </div>
+            <h3 style="margin-top: 15px; color: #333;">Torta milhoja vainilla crema</h3>
+            <p style="color: #777; font-size: 0.95em;">Torta elaborada con delgadas capas de milhojas, rellena con crema de vainilla y crema chantilly.</p>
+        </div>
+
+        <!-- Torta chocolate -->
+        <div style="background-color: white; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.08); width: 300px; padding: 20px;">
+            <div style="width: 100%; height: auto; overflow: hidden;">
+                <img src="{% static 'images/torta7.jpg' %}" alt="Torta milhoja chocolate"
+                     style="width: 100%; height: auto; border-radius: 10px;">
+            </div>
+            <h3 style="margin-top: 15px; color: #333;">Torta milhoja Chocolate</h3>
+            <p style="color: #777; font-size: 0.95em;">Torta elaborada con delgadas capas de milhojas, rellena con crema de chocolate, manjar o mermelada de frutos rojos.</p>
+        </div>
+    </div>
+</section>
+<!-- FOOTER -->
+<footer style="background-color: #5a4033; color: white; padding: 50px 30px 20px; margin-top: 60px;">
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 40px; max-width: 1200px; margin: auto;">
+        
+        <!-- LOGO Y DESCRIPCIÓN -->
+        <div style="flex: 1; min-width: 200px;">
+            <img src="{% static 'images/logo_rendez.png' %}" alt="Logo" style="max-width: 140px; margin-bottom: 15px;">
+            <p style="font-size: 0.95em; color: #f0e8e3;">En nuestra pastelería encontrarás exquisitas tortas y delicias preparadas con los mejores ingredientes, pero sobre todo hechos con mucho cariño.</p>
+        </div>
+
+        <!-- ENLACES -->
+        <div style="flex: 1; min-width: 200px;">
+            <h4 style="margin-bottom: 10px;">SOBRE NOSOTROS</h4>
+            <ul style="list-style: none; padding: 0; line-height: 1.8;">
+                <li><a href="#" style="color: #f0e8e3; text-decoration: none;"></a></li>
+                <li><a href="#" style="color: #f0e8e3; text-decoration: none;">Tienda y teléfonos</a></li>
+                <li><a href="#" style="color: #f0e8e3; text-decoration: none;">Preguntas frecuentes</a></li>
+            </ul>
+        </div>
+
+        <!-- NOTICIAS -->
+        <div style="flex: 1; min-width: 200px;">
+            <h4 style="margin-bottom: 10px;">NOTICIAS</h4>
+            <p style="font-size: 0.9em; margin: 10px 0;">
+                <strong>¡</strong><br>
+                
+            </p>
+            <p style="font-size: 0.9em; margin: 10px 0;">
+                <strong>¡!</strong><br>
+                
+            </p>
+        </div>
+
+        <!-- INSTAGRAM SIMULADO -->
+        <div style="flex: 1; min-width: 200px;">
+            <h4 style="margin-bottom: 10px;">INSTAGRAM</h4>
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;">
+                {% for i in "123456" %}
+                <div style="background-color: #ddd; width: 70px; height: 70px; border-radius: 6px;"></div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <!-- COPYRIGHT -->
+    <div style="text-align: center; margin-top: 40px; color: #d5c7c2; font-size: 0.9em;">
+        © 2025 - Pastelería La Rendez Vous
+    </div>
+</footer>
+
+
+
+</div>
+
+<!-- Script para carrusel -->
+<script>
+    let currentSlide = 0;
+    const slides = document.querySelectorAll(".slide");
+
+    setInterval(() => {
+        slides[currentSlide].style.display = "none";
+        currentSlide = (currentSlide + 1) % slides.length;
+        slides[currentSlide].style.display = "block";
+    }, 3500); // Cambia cada 3.5 segundos
+</script>
+{% endblock %}
+
+
+

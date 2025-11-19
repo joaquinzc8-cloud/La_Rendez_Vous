@@ -1,0 +1,88 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Menú de Administración{% endblock %}
+
+{% block content %}
+<div style="padding: 40px 20px;">
+  <div style="max-width: 720px; margin: 0 auto;">
+    <h2 style="text-align:center; color:#c59d5f; margin-bottom: 28px;">Panel de Administración</h2>
+
+    <div style="display:flex; flex-direction:column; gap:16px;">
+      <!-- Tarjetas centradas -->
+      <a href="{% url 'crear_producto' %}" class="admin-card">
+        <div class="card-title">Agregar producto</div>
+        <div class="card-sub">Crea nuevos productos y súbelos al catálogo.</div>
+      </a>
+
+      <a href="{% url 'admin_pedidos' %}" class="admin-card">
+        <div class="card-title">Ver pedidos realizados</div>
+        <div class="card-sub">Revisa los pedidos y actualiza su estado.</div>
+      </a>
+
+      <a href="{% url 'catalogo_admin' %}" class="admin-card">
+        <div class="card-title">Editar o eliminar productos</div>
+        <div class="card-sub">Gestiona el inventario existente en el catálogo.</div>
+      </a>
+
+      <a href="{% url 'catalogo' %}" class="admin-card">
+        <div class="card-title">Ver catálogo (vista cliente)</div>
+        <div class="card-sub">Visualiza cómo se muestra el catálogo al usuario.</div>
+      </a>
+    </div>
+  </div>
+</div>
+
+<style>
+  /* Tarjeta clara y centrada */
+  .admin-card {
+    display: block;
+    text-decoration: none;
+    background: #ffffff;
+    color: #222;
+    border: 1px solid #eeeeee;
+    border-radius: 14px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,.06);
+    transition: box-shadow .2s ease, transform .15s ease, border-color .2s ease;
+    text-align: center;
+  }
+
+  .admin-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(0,0,0,.10);
+    border-color: #c59d5f;
+  }
+
+  .card-title {
+    font-weight: 700;
+    color: #c59d5f;
+    margin-bottom: 6px;
+    font-size: 1.1rem;
+  }
+
+  .card-sub {
+    color: #666;
+    font-size: .96rem;
+    line-height: 1.4rem;
+  }
+
+  /* Evitar cambio de color en los enlaces del header */
+  header a {
+    transition: color .15s ease, background .15s ease, text-decoration-color .15s ease;
+  }
+
+  header a:hover {
+    color: #c59d5f !important;
+    background: transparent !important;
+    text-decoration: underline;
+    text-decoration-color: #c59d5f;
+  }
+
+  @media (max-width: 540px) {
+    .admin-card {
+      padding: 16px;
+    }
+  }
+</style>
+{% endblock %}

@@ -1,0 +1,129 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Agregar Producto{% endblock %}
+
+{% block content %}
+<div style="padding: 40px; max-width: 900px; margin: auto; color: white;">
+  <h2 style="text-align:center; color:#c59d5f; margin-bottom:20px;">Agregar nuevo producto</h2>
+
+  <!-- Errores generales del formulario -->
+  {% if form.non_field_errors %}
+    <div style="background:#e74c3c; color:white; padding:10px 14px; border-radius:8px; margin-bottom:14px;">
+      {{ form.non_field_errors|striptags }}
+    </div>
+  {% endif %}
+
+  <form method="post" enctype="multipart/form-data"
+        style="background:#1e1e1e; padding:20px; border-radius:12px; box-shadow:0 4px 10px rgba(0,0,0,0.2);">
+    {% csrf_token %}
+
+    <!-- Nombre + Imagen -->
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+      <div>
+        <label style="display:block; margin-bottom:6px;">Nombre</label>
+        {{ form.nombre }}
+        {% if form.nombre.help_text %}<div style="color:#aaa; font-size:0.85em; margin-top:4px;">{{ form.nombre.help_text }}</div>{% endif %}
+        {% if form.nombre.errors %}
+          <div style="color:#e74c3c; font-size:0.9em; margin-top:4px;">{{ form.nombre.errors|striptags }}</div>
+        {% endif %}
+      </div>
+
+      <div>
+        <label style="display:block; margin-bottom:6px;">Imagen</label>
+        {{ form.imagen }}
+        {% if form.imagen.help_text %}<div style="color:#aaa; font-size:0.85em; margin-top:4px;">{{ form.imagen.help_text }}</div>{% endif %}
+        {% if form.imagen.errors %}
+          <div style="color:#e74c3c; font-size:0.9em; margin-top:4px;">{{ form.imagen.errors|striptags }}</div>
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- Descripción general -->
+    <div style="margin-top:16px;">
+      <label style="display:block; margin-bottom:6px;">Descripción general</label>
+      {{ form.descripcion }}
+      {% if form.descripcion.help_text %}<div style="color:#aaa; font-size:0.85em; margin-top:4px;">{{ form.descripcion.help_text }}</div>{% endif %}
+      {% if form.descripcion.errors %}
+        <div style="color:#e74c3c; font-size:0.9em; margin-top:4px;">{{ form.descripcion.errors|striptags }}</div>
+      {% endif %}
+    </div>
+
+    <!-- Ingredientes + Preparación -->
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:16px;">
+      <div>
+        <label style="display:block; margin-bottom:6px;">Ingredientes</label>
+        {{ form.ingredientes }}
+        {% if form.ingredientes.help_text %}<div style="color:#aaa; font-size:0.85em; margin-top:4px;">{{ form.ingredientes.help_text }}</div>{% endif %}
+        {% if form.ingredientes.errors %}
+          <div style="color:#e74c3c; font-size:0.9em; margin-top:4px;">{{ form.ingredientes.errors|striptags }}</div>
+        {% endif %}
+      </div>
+      <div>
+        <label style="display:block; margin-bottom:6px;">Preparación</label>
+        {{ form.preparacion }}
+        {% if form.preparacion.help_text %}<div style="color:#aaa; font-size:0.85em; margin-top:4px;">{{ form.preparacion.help_text }}</div>{% endif %}
+        {% if form.preparacion.errors %}
+          <div style="color:#e74c3c; font-size:0.9em; margin-top:4px;">{{ form.preparacion.errors|striptags }}</div>
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- Precios + Stock -->
+    <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:16px; margin-top:16px;">
+      <div>
+        <label style="display:block; margin-bottom:6px;">Precio 6</label>
+        {{ form.precio_6 }}
+        {% if form.precio_6.errors %}
+          <div style="color:#e74c3c; font-size:0.9em; margin-top:4px;">{{ form.precio_6.errors|striptags }}</div>
+        {% endif %}
+      </div>
+      <div>
+        <label style="display:block; margin-bottom:6px;">Precio 12</label>
+        {{ form.precio_12 }}
+        {% if form.precio_12.errors %}
+          <div style="color:#e74c3c; font-size:0.9em; margin-top:4px;">{{ form.precio_12.errors|striptags }}</div>
+        {% endif %}
+      </div>
+      <div>
+        <label style="display:block; margin-bottom:6px;">Precio 18</label>
+        {{ form.precio_18 }}
+        {% if form.precio_18.errors %}
+          <div style="color:#e74c3c; font-size:0.9em; margin-top:4px;">{{ form.precio_18.errors|striptags }}</div>
+        {% endif %}
+      </div>
+      <div>
+        <label style="display:block; margin-bottom:6px;">Precio 24</label>
+        {{ form.precio_24 }}
+        {% if form.precio_24.errors %}
+          <div style="color:#e74c3c; font-size:0.9em; margin-top:4px;">{{ form.precio_24.errors|striptags }}</div>
+        {% endif %}
+      </div>
+      <div>
+        <label style="display:block; margin-bottom:6px;">Precio 30</label>
+        {{ form.precio_30 }}
+        {% if form.precio_30.errors %}
+          <div style="color:#e74c3c; font-size:0.9em; margin-top:4px;">{{ form.precio_30.errors|striptags }}</div>
+        {% endif %}
+      </div>
+      <div>
+        <label style="display:block; margin-bottom:6px;">Stock</label>
+        {{ form.stock }}
+        {% if form.stock.errors %}
+          <div style="color:#e74c3c; font-size:0.9em; margin-top:4px;">{{ form.stock.errors|striptags }}</div>
+        {% endif %}
+      </div>
+    </div>
+
+    <div style="margin-top:20px; text-align:right;">
+      <a href="{% url 'catalogo_admin' %}" style="margin-right:10px; color:#ddd; text-decoration:none;">Cancelar</a>
+      <button type="submit" style="background:#c59d5f; color:black; border:none; padding:8px 18px; border-radius:8px; cursor:pointer;">
+        Guardar
+      </button>
+    </div>
+  </form>
+</div>
+{% endblock %}
+
+
+

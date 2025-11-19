@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Confirmación de Compra{% endblock %}
+
+{% block content %}
+<div style="padding: 40px; max-width: 900px; margin: auto;">
+  <h2 style="text-align: center; color: #c59d5f;">¡Gracias por tu compra!</h2>
+
+  <div style="margin-top: 18px; text-align:center; color:#555;">
+    <div><strong>Pedido #{{ pedido.id }}</strong></div>
+    {% if pedido.fecha_confirmacion %}
+      <div>Confirmado el: {{ pedido.fecha_confirmacion|date:"d/m/Y H:i" }}</div>
+    {% endif %}
+    <div>Estado actual: <strong style="text-transform:capitalize;">{{ pedido.estado }}</strong></div>
+  </div>
+
+  <div style="margin-top: 30px;">
+    <h3 style="margin-bottom:10px; color:#333;">Resumen</h3>
+
+    <table style="width: 100%; border-collapse: collapse; background:#fff; border-radius:12px; overflow:hidden;">
+      <thead>
+        <tr style="background-color: #f5f5f5;">
+          <th style="padding: 10px; text-align: left;">Producto</th>
+          <th style="padding: 10px; text-align: left;">Tamaño</th>
+          <th style="padding: 10px; text-align: left;">Cantidad</th>
+          <th style="padding: 10px; text-align: left;">Subtotal</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in items %}
+        <tr style="border-bottom: 1px solid #eee;">
+          <td style="padding: 10px;">{{ item.nombre }}</td>
+          <td style="padding: 10px;">{{ item.tamano }} personas</td>
+          <td style="padding: 10px;">{{ item.cantidad }}</td>
+          <td style="padding: 10px;">${{ item.subtotal|floatformat:0 }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+      <tfoot>
+        <tr>
+          <td colspan="3" style="padding: 12px; text-align: right; font-weight: bold;">Total:</td>
+          <td style="padding: 12px; font-weight: bold;">${{ total|floatformat:0 }}</td>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+
+  <div style="text-align: center; margin-top: 28px; display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+    <a href="{% url 'historial' %}"
+       style="background-color: #c59d5f; color: white; padding: 10px 20px; border-radius: 8px; text-decoration: none; font-weight: 700;">
+      Ver historial de pedidos
+    </a>
+    <a href="{% url 'catalogo' %}"
+       style="background-color: #f2f2f2; color: #333; padding: 10px 20px; border-radius: 8px; text-decoration: none; font-weight: 700;">
+      Seguir comprando
+    </a>
+  </div>
+</div>
+{% endblock %}
+
